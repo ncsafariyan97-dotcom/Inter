@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zabansara | Interview Topics</title>
+<style>
+:root{
+  --navy:#101d35;
+  --navy2:#192b49;
+  --gold:#c8a45d;
+  --gold-light:#e7d2a0;
+  --cream:#f7f5ef;
+  --white:#fff;
+  --muted:#8b96a8;
+  --line:#e9e5db;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+header{
+  background:linear-gradient(135deg,#0d192e,#203452);
+  color:white;
+  text-align:center;
+  padding:35px 18px 42px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:5px solid var(--gold);
+}
+header:before,header:after{
+  content:"";
+  position:absolute;
+  width:180px;height:180px;
+  border:1px solid rgba(200,164,93,.25);
+  border-radius:50%;
+}
+header:before{top:-105px;right:-45px}
+header:after{bottom:-130px;left:-35px}
+.brand{
+  color:var(--gold-light);
+  letter-spacing:5px;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+.brand:before,.brand:after{
+  content:" ◆ ";
+  color:var(--gold);
+  font-size:10px;
+}
+h1{
+  font-family:Georgia,serif;
+  font-size:clamp(38px,7vw,68px);
+  letter-spacing:1px;
+  margin:0;
+  color:#fff;
+  font-weight:normal;
+  text-shadow:0 3px 15px #0005;
+}
+.subtitle{
+  margin-top:14px;
+  color:#d8dce4;
+  font-size:13px;
+  letter-spacing:3px;
+}
+.gold-line{
+  width:90px;height:2px;
+  background:var(--gold);
+  margin:23px auto 0;
+}
+main{
+  max-width:1050px;
+  margin:35px auto;
+  padding:0 18px 50px;
+}
+.section-heading{
+  text-align:center;
+  margin:0 0 25px;
+}
+.section-heading h2{
+  font-size:21px;
+  color:var(--navy);
+  margin:0 0 9px;
+}
+.section-heading p{
+  color:#8790a0;
+  font-size:12px;
+  margin:0;
+}
+.level-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:17px;
+}
+.level-card{
+  border:1px solid #e4dccb;
+  background:white;
+  border-radius:13px;
+  padding:23px 18px;
+  cursor:pointer;
+  text-align:center;
+  transition:.25s;
+  box-shadow:0 5px 16px rgba(20,35,58,.045);
+  position:relative;
+  overflow:hidden;
+}
+.level-card:before{
+  content:"";
+  position:absolute;
+  top:0;right:0;left:0;height:4px;
+  background:var(--gold);
+}
+.level-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 12px 25px rgba(20,35,58,.12);
+}
+.level-name{
+  font-family:Georgia,serif;
+  font-size:27px;
+  color:var(--navy);
+  font-weight:bold;
+  direction:ltr;
+}
+.level-count{
+  margin-top:12px;
+  font-size:12px;
+  color:#858d9a;
+}
+.level-count strong{
+  color:#a17d39;
+  font-size:17px;
+  margin-left:4px;
+}
+.card-arrow{
+  display:block;
+  color:var(--gold);
+  margin-top:14px;
+  font-size:18px;
+}
+#studentsPage{display:none}
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.back-btn{
+  border:1px solid var(--gold);
+  color:var(--navy);
+  background:white;
+  padding:11px 18px;
+  border-radius:7px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:13px;
+  transition:.2s;
+}
+.back-btn:hover{
+  background:var(--navy);
+  color:var(--gold-light);
+}
+.current-level{
+  font-family:Georgia,serif;
+  font-size:30px;
+  color:var(--navy);
+  direction:ltr;
+  text-align:left;
+}
+.search-box{
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #ded9ce;
+  border-radius:8px;
+  background:white;
+  font-family:inherit;
+  font-size:13px;
+  outline:none;
+  margin-bottom:17px;
+}
+.search-box:focus{border-color:var(--gold)}
+.table-wrap{
+  background:white;
+  border:1px solid #e8e2d6;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 6px 20px #14233a0a;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+thead{
+  background:var(--navy);
+  color:var(--gold-light);
+}
+th{
+  padding:16px 14px;
+  font-size:13px;
+  font-weight:normal;
+}
+td{
+  padding:14px;
+  border-bottom:1px solid #f0ede7;
+  font-size:13px;
+}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbf9f4}
+td:first-child{
+  width:65px;
+  text-align:center;
+  color:#a58a55;
+  font-family:Georgia,serif;
+}
+td:nth-child(2){font-weight:500}
+.score{
+  display:inline-block;
+  min-width:48px;
+  padding:6px 11px;
+  background:#f4efe3;
+  color:#84652c;
+  border-radius:20px;
+  font-weight:bold;
+  text-align:center;
+  direction:ltr;
+}
+.status{
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:11px;
+}
+.failed{background:#fceaea;color:#b43e3e}
+.pending{background:#f1f2f4;color:#737d8c}
+.active{background:#edf3f8;color:#375d7d}
+.conditional{background:#f8f0df;color:#96712d}
+.ill{background:#f2eff7;color:#74618c}
+.empty{
+  text-align:center;
+  padding:30px;
+  color:#8b93a0;
+}
+footer{
+  background:var(--navy);
+  color:#cbd1dc;
+  text-align:center;
+  padding:22px 10px;
+  font-size:11px;
+  letter-spacing:2px;
+  border-top:3px solid var(--gold);
+}
+footer span{color:var(--gold-light)}
+@media(max-width:600px){
+  header{padding:30px 12px 35px}
+  .level-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .level-card{padding:19px 8px}
+  .level-name{font-size:23px}
+  td,th{padding:12px 8px;font-size:12px}
+  .current-level{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ZABANSARA</div>
+  <h1>Interview Topics</h1>
+  <div class="subtitle">ACADEMIC DEPARTMENT</div>
+  <div class="gold-line"></div>
+</header>
+
+<main>
+  <section id="homePage">
+    <div class="section-heading">
+      <h2>Interview Levels</h2>
+      <p>Select a level to view students' names and scores</p>
+    </div>
+    <div class="level-grid" id="levelGrid"></div>
+  </section>
+
+  <section id="studentsPage">
+    <div class="toolbar">
+      <button class="back-btn" onclick="goHome()">← بازگشت به لِول‌ها</button>
+      <div class="current-level" id="levelTitle"></div>
+    </div>
+    <input
+      class="search-box"
+      id="searchInput"
+      type="text"
+      placeholder="جست‌وجوی نام زبان‌آموز..."
+      oninput="renderStudents()"
+    >
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ردیف</th>
+            <th>نام زبان‌آموز</th>
+            <th>نمره / وضعیت</th>
+          </tr>
+        </thead>
+        <tbody id="studentRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>ZABANSARA</span> &nbsp; | &nbsp; INTERVIEW RECORDS
+</footer>
+
+<script>
+const data = {
+  "B5": [
+    ["فاطمه کریمی","۹۵"],
+    ["اسما محمدی","۹۰"],
+    ["مهدیس افشانی","۸۷"],
+    ["فاطمه سادات محمدی","۸۰"],
+    ["ریحانه سلمانیان","Failed"],
+    ["بنیتا سیف‌اللهی‌فرد","۹۵"],
+    ["فاطمه آتش‌پرداز","۹۰"],
+    ["نرگس رسولی","۸۵"],
+    ["زهرا خادم‌محمدی","۹۰"],
+    ["نیایش شیرازیان","۸۷"],
+    ["مطهره غلامی","۸۵"]
+  ],
+  "ADC10": [
+    ["ارغوان کریمی","۸۷"],
+    ["باران روحی","۹۰"],
+    ["باران اسماعیلی","۸۸"],
+    ["مرسانا سعادت","۸۵"],
+    ["مهلا خادمی","۷۵"],
+    ["تمنا صمدی","۹۰"]
+  ],
+  "ADC14": [
+    ["آترینا فرجام‌فر","۸۵"],
+    ["آدرینا غلامی","۸۴"],
+    ["رونیکا بیگی","۸۹"],
+    ["ملینا مختاری","۹۰"],
+    ["نگار نوری","۸۹"],
+    ["آوا محرمی","۹۰"],
+    ["زینب پورشیر","۸۸"],
+    ["بارانا صحرایی","۹۲"],
+    ["پرنیا نوری","۸۰"],
+    ["ماهک داوودی","۹۵"],
+    ["حسنا رحمتی","۸۰ (با خانم حسینی برنامه دارد)"],
+    ["فاطمه کریمی‌وفا","۷۵ (به شرط Level Up)"]
+  ],
+  "I5": [
+    ["فاطمه حیدری‌نژاد","۸۸"],
+    ["ستایش جاوید","۸۷"],
+    ["هستی علیزاده","۸۸"],
+    ["نهال اسماعیلی","۸۰"],
+    ["فاطمه سعیدی","۸۸"],
+    ["اسرا","۸۳"],
+    ["حلما محمدی","۸۳"],
+    ["الینا","۸۵"],
+    ["پینار سعادت","۸۵"]
+  ],
+  "PI5": [
+    ["موژان ربانی","۸۶"],
+    ["پریا حسنی","بدون نمره"],
+    ["طهورا اسحاقی","۸۷"],
+    ["سارینا یزدانی","۹۰"],
+    ["نازنین زینب رستم‌پور","۹۰"],
+    ["مائده سادات سالم","۹۰"],
+    ["سارینا رمضی","۸۰"],
+    ["محیا حیاتی","۸۵"],
+    ["ریحانه موسوی","۸۸"],
+    ["هستی برجی","۸۸"],
+    ["محدثه سادات حسینی","۸۷"],
+    ["آمنه بانی","کلاس در حال برگزاری"],
+    ["اسما طلوعی","کلاس در حال برگزاری"],
+    ["ارغوان صداقت نوری","کلاس در حال برگزاری"],
+    ["مهدیس کلانتری","مصاحبه نمی‌دهد (اعلام بیماری)"],
+    ["ثنا سلطانی","بدون نمره"],
+    ["حلما قدیمی","۸۷"],
+    ["مهرسان فرامرزی","۸۷"],
+    ["زینب زرین‌کفش","۸۵"],
+    ["مهرسانا اردستانی","۸۷"]
+  ],
+  "E5": [
+    ["کیانا رزاقی","Failed"],
+    ["فاطمه خانه‌عنقا","۸۷"],
+    ["محدثه پورجعفری","۸۵"],
+    ["هستی بوربور","۸۸"],
+    ["ریحانه باقری","۹۲"],
+    ["کیانا بیات","۹۵"],
+    ["مریم مجاز","۹۶"]
+  ],
+  "IELTS 4": [
+    ["فاطمه صالحانی","۸۰"]
+  ],
+  "T8": [
+    ["یسنا محمدی","۹۰"],
+    ["مهدیس عبدی","۹۰"]
+  ],
+  "UI5": [
+    ["زهره منصورفر","کلاس در حال برگزاری"],
+    ["مطهره ترابی","کلاس در حال برگزاری"],
+    ["هستی معماری","کلاس در حال برگزاری"],
+    ["ملیسا محمدخانی","کلاس در حال برگزاری"],
+    ["فاطمه محمدرضایی","۷۵"]
+  ]
+};
+
+let currentLevel = "";
+
+function renderLevels(){
+  const grid = document.getElementById("levelGrid");
+  grid.innerHTML = "";
+  Object.entries(data).forEach(([level,students])=>{
+    const card = document.createElement("div");
+    card.className = "level-card";
+    card.innerHTML = `
+      <div class="level-name" dir="ltr">${level}</div>
+      <div class="level-count"><strong>${students.length}</strong> زبان‌آموز</div>
+      <span class="card-arrow">←</span>
+    `;
+    card.onclick = ()=>openLevel(level);
+    grid.appendChild(card);
+  });
+}
+
+function openLevel(level){
+  currentLevel = level;
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("studentsPage").style.display = "block";
+  document.getElementById("levelTitle").textContent = level;
+  document.getElementById("searchInput").value = "";
+  renderStudents();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+  document.getElementById("studentsPage").style.display = "none";
+  document.getElementById("homePage").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function getStatus(value){
+  if(value === "Failed") return '<span class="status failed">Failed</span>';
+  if(value === "بدون نمره") return '<span class="status pending">بدون نمره</span>';
+  if(value === "کلاس در حال برگزاری") return '<span class="status active">کلاس در حال برگزاری</span>';
+  if(value.includes("مصاحبه نمی‌دهد")) return '<span class="status ill">'+value+'</span>';
+  if(value.includes("Level Up")) return '<span class="status conditional">'+value+'</span>';
+  if(value.includes("برنامه دارد")) return '<span class="status pending">'+value+'</span>';
+  return '<span class="score">'+value+'</span>';
+}
+
+function renderStudents(){
+  const query = document.getElementById("searchInput").value.trim();
+  const rows = document.getElementById("studentRows");
+  const filtered = data[currentLevel].filter(student=>student[0].includes(query));
+  rows.innerHTML = "";
+
+  if(filtered.length === 0){
+    rows.innerHTML = '<tr><td colspan="3" class="empty">موردی پیدا نشد.</td></tr>';
+    return;
+  }
+
+  filtered.forEach((student,index)=>{
+    const tr = document.createElement("tr");
+    const number = document.createElement("td");
+    number.textContent = index+1;
+    const name = document.createElement("td");
+    name.textContent = student[0];
+    const score = document.createElement("td");
+    score.innerHTML = getStatus(student[1]);
+    tr.append(number,name,score);
+    rows.appendChild(tr);
+  });
+}
+
+renderLevels();
+</script>
+</body>
+</html>
